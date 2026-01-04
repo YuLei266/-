@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实时录音</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="#">录音</a>
+            </div>
+            <div class="navbar-menu">
+                <a href="#" class="active">首页</a>
+                <a href="#features">功能</a>
+                <a href="#about">关于</a>
+                <a href="#contact">联系我们</a>
+            </div>
+            <div class="navbar-actions">
+                <button id="loginBtn" class="btn btn-outline">登录</button>
+                <button id="registerBtn" class="btn btn-primary">注册</button>
+                <button id="profileBtn" class="btn btn-icon" style="display: none;">
+                    <span>👤</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <h1>实时录音，智能体验</h1>
+            <p>高品质录音，便捷管理，随时随地记录美好瞬间</p>
+            <div class="rating" id="mainRating">
+                <span class="star" data-rating="1">★</span>
+                <span class="star" data-rating="2">★</span>
+                <span class="star" data-rating="3">★</span>
+                <span class="star" data-rating="4">★</span>
+                <span class="star" data-rating="5">★</span>
+                <span class="rating-text">4.8 (1,234 评价)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 录音功能区域 -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>核心功能</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h3>实时录音</h3>
+                    <div class="recorder">
+                        <div class="recorder-controls">
+                            <button id="startRecord" class="btn btn-primary btn-large">开始录音</button>
+                            <button id="stopRecord" class="btn btn-danger btn-large" disabled>停止录音</button>
+                            <button id="playRecord" class="btn btn-secondary btn-large" disabled>播放录音</button>
+                            <button id="analyzeRecord" class="btn btn-info btn-large" disabled>分析录音</button>
+                        </div>
+                        <div class="recorder-info">
+                            <div id="recordingTime" class="recording-time">00:00:00</div>
+                            <div id="recordingStatus" class="recording-status">就绪</div>
+                        </div>
+                        <audio id="audioPlayer" controls style="display: none;"></audio>
+                        
+                        <!-- 录音分析结果 -->
+                        <div id="analysisResults" class="analysis-results" style="margin-top: 20px;">
+                            <h4>录音分析</h4>
+                            <div id="recognitionResult" class="analysis-item">
+                                <strong>识别结果:</strong> <span style="color: #86868b;">暂无</span>
+                            </div>
+                            <div id="ratingResult" class="analysis-item">
+                                <strong>评分结果:</strong> <span style="color: #86868b;">暂无</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <h3>录音列表</h3>
+                    <div id="recordingsList" class="recordings-list">
+                        <!-- 录音列表将通过JS动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 评分区域 -->
+    <section class="rating-section">
+        <div class="container">
+            <h2>用户评价</h2>
+            <div class="user-ratings">
+                <div class="user-rating-item">
+                    <div class="rating" id="rating1">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                    <p>"录音质量非常好，操作简单易用！"</p>
+                    <span class="user-name">- 张三</span>
+                </div>
+                <div class="user-rating-item">
+                    <div class="rating" id="rating2">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                    <p>"功能齐全，界面美观，值得推荐！"</p>
+                    <span class="user-name">- 李四</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>关于我们</h2>
+            <p>科技白致力于为用户提供高品质的录音体验，通过创新的技术和简洁的设计，让录音变得更加简单、高效。</p>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>联系我们</h2>
+            <p>如有任何问题或建议，欢迎随时联系我们。</p>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 科技白. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>登录</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">邮箱</label>
+                    <input type="email" id="loginEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">密码</label>
+                    <input type="password" id="loginPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">登录</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>注册</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">姓名</label>
+                    <input type="text" id="registerName" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">邮箱</label>
+                    <input type="email" id="registerEmail" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">密码</label>
+                    <input type="password" id="registerPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">注册</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 个人中心模态框 -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>个人中心</h2>
+            <div id="profileInfo">
+                <p>请先登录</p>
+            </div>
+            <button id="logoutBtn" class="btn btn-outline btn-block" style="display: none;">退出登录</button>
+        </div>
+    </div>
+
+    <!-- JavaScript 文件 -->
+    <script src="script.js"></script>
+</body>
+</html>
